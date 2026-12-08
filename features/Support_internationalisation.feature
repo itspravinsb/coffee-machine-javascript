@@ -1,36 +1,30 @@
-Feature: Bad usage
-    As a lazy coffee user
-    I can ignore the message displayed by the machine
-    So I can have coffee and let other people have to clean after me
+Feature: Water
+    As a coffee lover
+    I have to handle the water tank
+    So I can have coffee when I need it
 
-  Scenario: Message "Fill beans" is displayed after 38 coffees are taken (1)
-    When I take "38" coffees
-    Then message "Fill beans" should be displayed
-
-  Scenario: It is possible to take 40 coffees before there is really no more beans (1)
-    Given I take "40" coffees
-    Then coffee should be served
-    When I take a coffee
-    Then coffee should not be served
-    And message "Fill beans" should be displayed
-
-  Scenario: After adding beans, the message "Fill beans" disappears (1)
-    Given I take "40" coffees
-    When I fill the beans tank
-    Then message "Ready" should be displayed
-
-  Scenario: Message "Empty grounds" is displayed after 30 coffees are taken (1)
-    When I take "30" coffees
-    Then message "Empty grounds" should be displayed
-
-  Scenario: When the grounds are emptied, message is removed (1)
-    Given I take "30" coffees
-    When I empty the coffee grounds
-    Then message "Ready" should be displayed
+  Background:
+    Given the coffee machine is started
+    And I handle everything except the water tank
 
   Scenario: Full grounds does not block coffee (1)
     Given the coffee machine is started
     And I handle everything except the grounds
     When I take "50" coffees
     Then message "Empty grounds" should be displayed
-    And coffee should be served with Water
+    And coffee should be served
+
+  Scenario: Message "Fill water tank" is displayed after 50 coffees are taken (2)
+    When I take "50" coffees
+    Then message "Fill tank" should be displayed
+
+  Scenario: It is possible to take 10 coffees after the message "Fill water tank" is displayed (2)
+    Given I take "60" coffees
+    Then coffee should be served
+    When I take a coffee
+    Then coffee should not be served
+
+  Scenario: When the water tank is filled, the message disappears (2)
+    Given I take "55" coffees
+    When I fill the water tank
+    Then message "Ready" should be displayed
